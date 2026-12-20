@@ -1,0 +1,235 @@
+  BACKEND
+  ---------
+
+1. Backend of a webapp is the server side part of the application that users do not directly use , it handles the logic , database operations, authentication,  APIs, and communication between frontend and database
+2. Key features:
+    -Server logic
+    - Database management
+    - Authentication and API s
+    - Business logic
+3.Popular backend technologies: Javascript(Node js), Python, PHP, JAVA, C#
+- Frameworks : Express.js, Django, Laravel, Springboot
+- Database used in backend : MongoDB, MySQL, PostegreSQL
+
+    DATABASE
+---------------    
+1. A database is an organized collection of data stored electronically so it can be easily accessed, managed and updated .
+2. Types of Databases
+      - Relational Database(SQL based)
+      - NoSQL Database
+
+    MongoDB
+  ----------
+1. MongoDB is a NoSQL Database, document oriented, that stores data in JSON like format instead of table(BSON) 
+2. Features: 
+      - Scheme less  (flexiblle structure)
+      - Scalable
+3. Key Features:
+      - Database : A container of collections
+      - Collections : Equalent to table in SQL
+      - Document - A single record in (JSON like format) collection
+      - BSON - Binary version of JSON used internally
+      - _id field - every document has a unique key-value 
+4. CRUD Operations:
+      - Read : to get documments from collections
+            - find() : used to get all documents in the database - db.collection_name.find()
+            to query from collection, use find(condition) , it filters the document based on condition, condition is always written as object
+            - findOne() : used to get single document
+      - Create : to insert document in to the collection
+            - insertOne(document) : used to insert one document in to collection, document can be an object 
+            - insertMany([doc1, doc2, doc3, ...]) : used to insert multiple documents at a time on to the collection  
+      - Update : to edit a document from collection
+            - updateOne([filter], {update-query : {field : value}}) - used to update a single document from a collection
+            - updateMany([filter], {update-query : {field : value}}) - used to update  multiple documents from a collection
+      - Delete : to delete a document from a collection
+            - deleteOne() - used to delete a single document from a collection
+            - deleteMany() - used to delete multiple document from a collection
+5. Query Operators 
+      - Comparison operators : syntax  - [Field:(comparison-query : value)]
+       eg : $eg, $ne, $gt, $gte, $lt, $lte, $in
+      - Logical operators - syntax - [logical-query: [{field1 : value1}, {field2 : value2}]]
+       eg : $and, $or, $nor, $not
+      - Evaluation operators - syntax - [field:{evaluation-query : value}]
+      eg : $regex, $text, $where, $options
+6. Update operators 
+       - field : $inc, $set, $unset, $rename, $currentDate
+       - Array : $pop, $pull, $push
+7. Additional operators : count(), sort(), limit()
+8. Indexing used to make searching faster in MongoDB
+- why using indexing : faster find queries, sorting, improves search by fields better performance for large data
+  syntax : db.collection.createIndex(fieldName : 1)
+
+9. Schema Design : Structure of collection
+   - Embedded Schema Design - add entire document details in to it
+   - Reference Schema Design - using primary and foreignn key for reference
+- Primary Key : A Primary key is a field that uniquely identify each record is a collection
+- Foreign Key : A Foreign Key is a field that refers to the primary key of another table or collection
+10. Aggregation : used to process and transform data inside db, it is used for reports, analytics, filtering, grouping, etc.
+   syntax : db.collection.aggregate({[stage 1], [stage2]})
+   - MongoDB uses pipeline stages such as $match, $sort, $project, $limit, $skip, $lookup
+11. MongoDB Atlas is a cloud based Database-as-a-service (DBaaS) provided by mongoDB. It allows developers to deploy, manage and scale mongoDB database on the cloud without handling server setup or maintanance
+
+Key features of MongoDB Atlas : cloud hoisting, Automatic scaling, security, backup & recovery, monitoring, easy connection
+
+
+- steps to use mongoDB Atlas
+     - create account on MongoDB Atlas
+     - create cluster
+     - create DB user 
+     - Add IP Address 
+     - Get Connection String
+     - connect in node js project
+    
+    Mongoose 
+    ---------
+    1. Mongoose is an open source object data modelling (ODM) Library for mongoDB, designed for  use in asynchronous Node.js
+    2. uses
+        - Structured schema-based solution to model application state
+        - built in validation
+        - type casting
+        - middleware to simplify data handling
+     3. Schema : Structure of document stored in collection
+         - to create schema : create an object for schema class of mongoose, structure/blueprint of data
+     4. Model : it represents  a collection in mongoDB and is used to interact with documents in that collection.
+          - to create model : use mongoose model method
+      5. Schema -> model -> collection -> documents 
+      6.  CRUD Operation to use Model 
+          - Create : 
+             - 1. create an object for model, and save the object inorder to available in mongoDB
+             - 2. create method to insert document, syntax : model-name.create(key : value)    
+             - 3. find / findMany / findByIdand
+             - 4. update 
+                  1. updateOne /  updateMany / findByIdandUpdate
+              - 5.Delete
+                   1. deleteOne / deleteMany  / findByIdandDelete 
+            
+
+
+   NODE JS
+-------------
+
+1. Node JS Core : Runtime + Eventloop + Async + Modules + Server + API s
+2. Features 
+        - Fast Performance : it uses v8 engine
+        - Asynchronous and Non blocking : File reading API requests, Database enquiries
+        - Single threaded with event loop
+        - Scalable
+        - Huge package ecosystem
+        - cross platform
+        - Realtime communication : often used socket.indexOf
+        - Easy API development
+        - Open source
+        - JSON friendly
+        - Streaming support
+
+3. Core concept in Node js:
+         - Runtime environment : Node js allow javascript to run outside the browser
+         - Event loop : Node JS uses eventloop to handle multiple resources efficiently 
+         - Non blocking : Node js doesnot wait for one task to finish before starting another
+         - Modules : Node js code is organized using Modules
+            built in modules : http, fs, os
+         - Common js(require,/ module.exports) : used to import or export files
+         - HTTP Server : create server using http
+         - Asynchronous programming : Callbacks, Promise, async/await
+         - File system : Read/write files using fs
+         - Streams : used to handle large files efficiently
+         - Buffer : temporary memory storage for binary data
+         - NPM(node package module) : npm is used to install packages
+         - Global : It is a global object containing built in variables/ functions. It can be used in node app without import/export
+            eg: console.log, setTimeOut, Math.floor, Math.ceil, process
+         - Process : it is  a node js global  object which provides information and control  over the current running application
+             - Environment variable : they are secret data or configuration of an application, to hold environment variable we have to create .env  files
+
+             MULTER
+             -------
+                  Multer is a nodejs middleware for handling multipart/form-data
+                  To use multer : installation : npm i  multer
+                  Usage of multer :
+                           - Multer adds a body object and a file or files object to the response object
+                           - The body object contains the values of the text fields of the form
+                           - The file or files object contains the files uploaded via the form
+                           - Define storage for upload files
+                           - It can apply filtering as well
+                  We can apply multer middleware as route specific
+                  Mthods in multer :
+                        - single('fieldname') : used to handle single uploaded file 
+                        - array('fieldname') : used to handle multiple uploaded file 
+             
+             CORS - CROSS ORIGIN RESOURCE SHARING
+            ----------------------------------------
+            1. It is a browser security feature that controls whether a frontend origin can access resources from another origin 
+            2. Origin = Protocol + Domain + port
+            3. If frontend and backend have different origin, browser may block request
+            4. to enable cross
+                 - install cors package : npm install cross
+                 -  use cors in app
+            5. 
+      
+         EXPRESS JS
+      ---------------
+        
+      1. Express js is a fast minimal and flexible web framework for node js.
+      2. It uses : web servers, Rest APIs, Backend applications, MERN stack applications.
+      3. Use Express : Easy routing, Middleware support, Rest API creation, Fast development, works with mongoDB, large Ecosystem.
+      4. MVC architecture of express server : it is a design pattern used to organize Express.js application cleanly and professionally
+               - Model : handles database logic
+               - View : handles UI/ Frontend display
+               - Controller : handles business logic , (receives request ---> process data --> sends response )
+      5. Authentication and Authorization : 
+      - Authentication is the process of verifying the identity of a user
+      - Authorization means checking what permission a user has after login 
+       6. Middleware : Function that runs between request and response cycle
+       - Middleware function can 
+       1. Passes control to then next middleware 
+       2. sends a response directly
+       3. Handles errors
+       - Type of middlewares :
+          1. Application specific middleware : A middleware active in entire app
+          2. Route specific middleware : A middleware only active at certain route
+      - to create a middleware : create a function with 3 arguments(req, res, next)
+      - Request flow : Client request -> Middleware -> Route Handler -> Response
+      - Request flow with multiple middleware : Client request -> Middleware1 -> Middleware2 -> Middleware3 -> Route Handler -> Response
+
+
+      JSON Web token
+      ---------------
+      1. JWT is a secure way to authenticates users and share user data between client and server 
+      2. What is JWT? 
+           - when user logs in successfully 
+           1. server creates a token using JWT
+           2. sends token to the client 
+           3. client stores token
+           4. clients sends token with future requests
+      3. JWT structure - It has 3 parts :- Header.payload.Signature
+          - Header : Algorithm + token type
+          - Payload : user data can be stored for future use 
+          - Signature : used to verify token is valid 
+      4. to install JSON web Token : npm install jsonwebtoken 
+      5. create token : use sign method
+      6. verify token : use verify method
+      
+      Steps to create an express server
+      ---------------------------------
+
+1. create a folder to hold all files of project
+2. create project configuration file 
+3. create .env file to hold project secret/ configuration data
+4. create  .gitignore file to add files / folders to avoid adding to git
+5. install packages : express, cors, dotenv
+6. update package.json file script by adding start as "node index.js", where index.js is the main entry File
+7. create index.js file where we define express server
+     - import all packages
+     - create server using express
+     - enable cors in server
+     - set up  port for server app
+     - start server to listen client request to port/available server in internet 
+     - Resolve API (get request to http://localhost:3000/) using express
+          - syntax : server.httpRequest(url, callback), use callback to define the logic to solve the API
+          - 
+
+
+
+      
+
+
+      
